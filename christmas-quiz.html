@@ -64,7 +64,7 @@ button{font:inherit; cursor:pointer}
 .board{margin-top:22px; text-align:left}
 .board h3{font-size:18px; color:var(--pine); margin-bottom:8px}
 table{width:100%; border-collapse:collapse; font-size:15px}
-th,td{padding:7px 6px; border-bottom:1px solid rgba(29,26,22,.15); text-align:right}
+th,td{padding:7px 6px; white-space:nowrap; border-bottom:1px solid rgba(29,26,22,.15); text-align:right}
 th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 th{font-weight:800; color:#4a443b}
 tr.me td{background:#f3e4b3; font-weight:800}
@@ -212,6 +212,16 @@ function readBoard(){
     return Array.isArray(arr) ? arr.filter(e => e && typeof e.n==="string" && Array.isArray(e.r)).slice(0,30) : [];
   }catch(e){ return []; }
 }
+/* Last board seen on this device, so the leaderboard link works from the plain address too */
+const STORE = "xmasQuizBoard";
+function saveLocal(board){ try{ localStorage.setItem(STORE, JSON.stringify(board)); }catch(e){} }
+function readLocal(){ try{ const a = JSON.parse(localStorage.getItem(STORE) || "[]"); return Array.isArray(a) ? a.filter(e => e && typeof e.n==="string" && Array.isArray(e.r)) : []; }catch(e){ return []; } }
+function clearLocal(){ try{ localStorage.removeItem(STORE); }catch(e){} }
+function currentBoard(){
+  const fromLink = readBoard();
+  if(fromLink.length){ saveLocal(fromLink); return { board:fromLink, source:"link" }; }
+  return { board:readLocal(), source:"device" };
+}
 function boardLink(board){
   const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(board)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
   return location.href.split("#")[0] + "#b=" + b64;
@@ -232,8 +242,27 @@ function start(name){
   roundIntro();
 }
 
+function leaderboard(){
+  const { board, source } = currentBoard();
+  app.innerHTML = `<section class="label title">
+    <h1 style="font-size:clamp(34px,8vw,48px)">Leaderboard</h1>
+    <div class="flags">${flag("f-uk")}${flag("f-lu")}${flag("f-tx")}</div>
+    ${board.length ? `<div class="board">${boardTable(board)}</div>
+      <div class="hint">${source==="link" ? "Scores from the link you opened." : "The last scores seen on this device. Open the newest link from the family chat to update them."}</div>`
+    : `<p>No scores yet. When someone finishes, they tap Share scores and send the link round. Open that link and the scores show here.</p>`}
+    <div class="actions">
+      <button class="btn" id="back">Back to the quiz</button>
+      ${board.length && source==="device" ? `<button class="btn ghost" id="clr">Clear scores on this device</button>` : ""}
+    </div>
+  </section>`;
+  const back = document.getElementById("back"); back.focus();
+  back.onclick = home;
+  const clr = document.getElementById("clr");
+  if(clr) clr.onclick = () => { clearLocal(); leaderboard(); };
+}
+
 function home(){
-  const board = readBoard();
+  const board = currentBoard().board;
   app.innerHTML = `<section class="label title">
     <h1>The Christmas food brand quiz</h1>
     <div class="sub">Britain, Luxembourg and Texas</div>
@@ -245,7 +274,8 @@ function home(){
       <button class="btn" type="submit">Start quiz</button>
     </form>
     <div class="error" id="err"></div>
-    ${board.length ? `<div class="board"><h3>Scores so far</h3>${boardTable(board)}</div>
+    <div class="actions" style="margin-top:6px"><button class="btn ghost" id="lb" type="button">View leaderboard${board.length ? ` (${board.length} ${board.length===1?"player":"players"})` : ""}</button></div>
+    ${board.length ? `
       <div class="hint">Play, then share the link again so the next person sees everyone's scores.</div>` : `
       <ol class="howto">
         <li>Everyone plays on their own phone, or takes turns on one.</li>
@@ -256,6 +286,7 @@ function home(){
   <footer>1 point per correct answer. Ties are split by total time taken.</footer>`;
   const nm = document.getElementById("nm");
   nm.focus();
+  document.getElementById("lb").onclick = leaderboard;
   document.getElementById("f").onsubmit = e => {
     e.preventDefault();
     const n = nm.value.trim();
@@ -353,11 +384,12 @@ function roundResult(){
 
 function final(){
   const tot = state.scores.reduce((a,b)=>a+b,0);
-  let board = readBoard().filter(e => e.n.toLowerCase() !== state.name.toLowerCase());
+  let board = currentBoard().board.filter(e => e.n.toLowerCase() !== state.name.toLowerCase());
   board.push({ n:state.name, r:state.scores, t:Math.round(state.time) });
   board = sortBoard(board);
   const link = boardLink(board);
   history.replaceState(null, "", link);
+  saveLocal(board);
   const rank = board.findIndex(e => e.n === state.name) + 1;
   app.innerHTML = `<section class="label result">
     <h2 style="color:var(--pine);font-size:26px">Well played, ${esc(state.name)}</h2>
@@ -404,6 +436,7 @@ function final(){
   size(); draw();
 })();
 
+addEventListener("hashchange", () => { if(!state || !document.getElementById("clock")) home(); });
 home();
 </script>
 </body>
