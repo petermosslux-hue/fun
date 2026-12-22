@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Christmas food brand quiz</title>
-<meta name="description" content="Britain, Luxembourg and Texas: 30 questions on famous food brands, 20 seconds each.">
+<title>Family Christmas quiz night</title>
+<meta name="description" content="Two Christmas quizzes: food brands from Britain, Luxembourg and Texas, and UK and US Christmas songs. 20 seconds a question.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Karla:wght@400;600;800&display=swap" rel="stylesheet">
@@ -143,6 +143,16 @@ main{padding-top:58px}
 @keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(.4); opacity:0}}
 .ground{position:fixed; left:0; right:0; bottom:0; height:70px; z-index:0; pointer-events:none}
 .ground svg{width:100%; height:70px; display:block}
+.choices{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:8px 0 4px}
+.choice{border:2px solid #d8cfb8; border-radius:6px; padding:14px 10px 12px; display:flex; flex-direction:column; align-items:center; gap:8px; background:#fffdf6}
+.choice.hot{border-color:var(--gold); box-shadow:0 0 0 3px #f3e4b3}
+.choice .cpic{width:72px; height:72px}
+.choice h2{font-size:20px; color:var(--cranberry)}
+.choice p{font-size:14px; margin:0; color:#4a443b}
+.choice .btn{width:100%; padding:10px 8px}
+.field input{max-width:none}
+.tablewrap{overflow-x:auto}
+@media (max-width:380px){ .choices{grid-template-columns:1fr} }
 @media (prefers-reduced-motion: reduce){ .bulb,.burst{animation:none} .burst{display:none}
  .q .clock.low{animation:none} .ribbon span{transition:none} }
 </style>
@@ -206,6 +216,34 @@ main{padding-top:58px}
       <polygon fill="#d4a72c" points="60,40 63,48 71,48 65,53 67,61 60,56 53,61 55,53 49,48 57,48"/>
       <path d="M88,74 C94,62 104,62 104,70" stroke="#2f7a4f" stroke-width="3" fill="none"/><circle cx="104" cy="72" r="4" fill="#fff"/>
     </symbol>
+    <symbol id="pic-mic" viewBox="0 0 120 120"><!-- Microphone in a Santa hat -->
+      <rect x="54" y="70" width="12" height="30" rx="3" fill="#3a3a3a"/>
+      <rect x="40" y="98" width="40" height="8" rx="4" fill="#2a2a2a"/>
+      <circle cx="60" cy="56" r="22" fill="#9aa4ab"/>
+      <g stroke="#6f7a81" stroke-width="2"><path d="M42,50 H78 M40,58 H80 M43,66 H77"/><path d="M52,36 V76 M60,34 V78 M68,36 V76"/></g>
+      <path d="M36,44 C38,22 56,8 76,14 C90,18 98,28 102,40 L94,44 C90,34 84,28 78,30 C84,40 84,44 84,44 Z" fill="#c8102e"/>
+      <rect x="32" y="40" width="56" height="10" rx="5" fill="#fff"/>
+      <circle cx="100" cy="44" r="7" fill="#fff"/>
+    </symbol>
+    <symbol id="pic-notes" viewBox="0 0 120 120"><!-- Music notes with holly -->
+      <path d="M44,30 L96,20 L96,78" stroke="#1d1a16" stroke-width="6" fill="none" stroke-linejoin="round"/>
+      <path d="M44,30 V90" stroke="#1d1a16" stroke-width="6"/>
+      <path d="M44,30 L96,20 L96,32 L44,42 Z" fill="#1d1a16"/>
+      <ellipse cx="34" cy="92" rx="13" ry="10" transform="rotate(-20 34 92)" fill="#c8102e"/>
+      <ellipse cx="86" cy="80" rx="13" ry="10" transform="rotate(-20 86 80)" fill="#2f7a4f"/>
+      <path d="M58,14 C52,4 62,0 68,8 C70,0 82,2 78,12 Z" fill="#2f7a4f" stroke="#1d5534" stroke-width="1.2"/>
+      <circle cx="66" cy="14" r="4" fill="#d61f37"/><circle cx="72" cy="15" r="4" fill="#b3192b"/>
+      <polygon fill="#d4a72c" points="18,26 20.5,32 27,32 22,36 24,42 18,38 12,42 14,36 9,32 15.5,32"/>
+    </symbol>
+    <symbol id="pic-trophy" viewBox="0 0 120 120"><!-- Gold record with a bow -->
+      <circle cx="60" cy="62" r="44" fill="#d4a72c"/>
+      <circle cx="60" cy="62" r="36" fill="none" stroke="#b58a1a" stroke-width="1.5"/>
+      <circle cx="60" cy="62" r="28" fill="none" stroke="#b58a1a" stroke-width="1.5"/>
+      <circle cx="60" cy="62" r="14" fill="#c8102e"/><circle cx="60" cy="62" r="3" fill="#fbf6e9"/>
+      <path d="M34,30 C40,22 50,20 56,26" stroke="#fff" stroke-width="4" fill="none" opacity=".5" stroke-linecap="round"/>
+      <path d="M60,18 C46,2 30,8 40,16 C44,20 54,20 60,18 Z M60,18 C74,2 90,8 80,16 C76,20 66,20 60,18 Z" fill="#c8102e" stroke="#8c1020" stroke-width="1.5"/>
+      <circle cx="60" cy="18" r="5" fill="#8c1020"/>
+    </symbol>
     <symbol id="pic-tree" viewBox="0 0 120 120">
       <rect x="54" y="96" width="12" height="14" fill="#6b3a1f"/>
       <polygon points="60,10 92,52 76,52 102,84 74,84 74,98 46,98 46,84 18,84 44,52 28,52" fill="#2f7a4f"/>
@@ -226,7 +264,7 @@ main{padding-top:58px}
 
 <script>
 const SECONDS = 20;
-const ROUNDS = [
+const FOOD_ROUNDS = [
  { key:"uk", name:"Britain", blurb:"Sauces, biscuits and a very famous tin of syrup.", flag:"f-uk", qs:[
   ["What do the letters in HP Sauce stand for?",["Hot Pepper","Houses of Parliament","Heinz Products","Happy Plates"],1,"The bottle shows Big Ben, yet since 2007 the sauce has been made in the Netherlands."],
   ["Marmite's famous slogan says you either love it or...?",["Spread it","Leave it","Hate it","Bin it"],2,"Marmite is made from leftover brewer's yeast in Burton upon Trent."],
@@ -265,114 +303,171 @@ const ROUNDS = [
  ]}
 ];
 
+const SONG_ROUNDS = [
+ { key:"artist", name:"Who sang it?", blurb:"Name the singer or band behind the Christmas classic.", icon:"pic-mic", pic:"pic-mic", qs:[
+  ["Who sang \"All I Want for Christmas Is You\" (1994)?",["Celine Dion","Mariah Carey","Whitney Houston","Kylie Minogue"],1,"It finally reached US No.1 in December 2019 and UK No.1 in December 2020, more than 25 years after it came out."],
+  ["Which duo released \"Last Christmas\" in 1984?",["Pet Shop Boys","Tears for Fears","Wham!","Eurythmics"],2,"It was kept off No.1 in 1984 by Band Aid, a charity record George Michael also sang on. It finally hit UK No.1 on New Year's Day 2021."],
+  ["\"Fairytale of New York\" is by The Pogues featuring which singer?",["Kirsty MacColl","Sinéad O'Connor","Dolores O'Riordan","Kate Bush"],0,"It reached No.2 in 1987, kept off the top by the Pet Shop Boys' \"Always on My Mind\"."],
+  ["Which band had the 1973 UK Christmas No.1 \"Merry Xmas Everybody\"?",["Wizzard","Mud","Sweet","Slade"],3,"Singer Noddy Holder's famous shout at the end is heard in shops every December."],
+  ["Who recorded \"Rockin' Around the Christmas Tree\" in 1958, when she was just 13?",["Brenda Lee","Connie Francis","Patsy Cline","Doris Day"],0,"It finally reached US No.1 in December 2023, when she was 78."],
+  ["\"Jingle Bell Rock\" (1957) was first a hit for which singer?",["Elvis Presley","Bobby Helms","Bing Crosby","Chuck Berry"],1,"It was a hit again thanks to the 2004 film Mean Girls."],
+  ["Who sings the bilingual hit \"Feliz Navidad\" (1970)?",["Ricky Martin","Julio Iglesias","José Feliciano","Santana"],2,"Its lyrics are just a short Spanish greeting and one English line, repeated."],
+  ["\"Step into Christmas\" (1973) is by which star?",["Rod Stewart","David Bowie","Elton John","Paul McCartney"],2,"Elton recorded it in a single day."],
+  ["\"Driving Home for Christmas\" was written by which singer while stuck in traffic?",["Chris Rea","Chris de Burgh","Phil Collins","Mark Knopfler"],0,"He wrote it in 1978, though it only became a seasonal favourite years later."],
+  ["Which band asked \"I Wish It Could Be Christmas Everyday\" in 1973?",["Slade","Wizzard","The Sweet","T. Rex"],1,"Wizzard were led by Roy Wood, previously of The Move and ELO."]
+ ]},
+ { key:"title", name:"Finish the title", blurb:"A word is missing from each famous Christmas song title.", icon:"pic-notes", pic:"pic-notes", qs:[
+  ["Cliff Richard, 1988: \"Mistletoe and ___\"",["Snow","Wine","Holly","Lights"],1,"It was the UK Christmas No.1 and the best-selling single of 1988."],
+  ["John and Yoko: \"Happy Xmas (War Is ___)\"",["Over","Done","Gone","Won"],0,"Recorded with the Harlem Community Choir in 1971."],
+  ["Jona Lewie, 1980: \"Stop the ___\"",["Clock","Sleigh","Cavalry","Traffic"],2,"Lewie wrote it as an anti-war song. The Christmas line turned it into a festive favourite."],
+  ["Chris de Burgh, 1975: \"A Spaceman Came ___\"",["Calling","Dancing","Travelling","Home"],2,"It imagines the star of Bethlehem as a spaceship."],
+  ["From The Snowman: \"Walking in the ___\"",["Snow","Air","Dark","Clouds"],1,"Aled Jones took it to No.5 in 1985. In the film it is sung by choirboy Peter Auty."],
+  ["Kelly Clarkson, 2013: \"Underneath the ___\"",["Mistletoe","Stars","Tree","Snow"],2,"One of the few songs from this century to become a modern Christmas standard."],
+  ["Darlene Love, 1963: \"Christmas (Baby Please Come ___)\"",["Back","Home","Inside","Tonight"],1,"She sang it on David Letterman's show every year from 1986 to 2014."],
+  ["Gene Autry, 1949: \"Rudolph the Red-Nosed ___\"",["Reindeer","Elf","Snowman","Puppy"],0,"Rudolph was invented in 1939 for a Montgomery Ward department store booklet."],
+  ["Mud, 1974: \"Lonely This ___\"",["Winter","Weekend","December","Christmas"],3,"It was the 1974 UK Christmas No.1, sung in an Elvis-style voice."],
+  ["Gene Autry again, 1950: \"Frosty the ___\"",["Reindeer","Snowman","Penguin","Elf"],1,"Autry followed his Rudolph hit with Frosty a year later."]
+ ]},
+ { key:"records", name:"Records and charts", blurb:"Christmas No.1s, best sellers and chart oddities.", icon:"pic-trophy", pic:"pic-trophy", qs:[
+  ["Which Christmas song is recognised by Guinness as the best-selling single of all time?",["\"Last Christmas\"","\"White Christmas\"","\"Jingle Bells\"","\"Silent Night\""],1,"Bing Crosby's recording is estimated at around 50 million copies."],
+  ["Which 1984 charity single was the UK's best-selling single until 1997?",["\"Do They Know It's Christmas?\" by Band Aid","\"We Are the World\" by USA for Africa","\"Merry Xmas Everybody\" by Slade","\"Mull of Kintyre\" by Wings"],0,"Elton John's \"Candle in the Wind 1997\" finally overtook it."],
+  ["LadBaby got five UK Christmas No.1s in a row (2018 to 2022) with songs about which food?",["Mince pies","Brussels sprouts","Sausage rolls","Turkey sandwiches"],2,"That beat The Beatles' record of four Christmas No.1s. All the money went to the Trussell Trust food bank charity."],
+  ["In 2009, which band beat the X Factor winner to Christmas No.1 after a Facebook campaign?",["Oasis","Rage Against the Machine","Green Day","Muse"],1,"\"Killing in the Name\" beat Joe McElderry's \"The Climb\"."],
+  ["In which year did \"All I Want for Christmas Is You\" first reach UK No.1?",["1994","2007","2017","2020"],3,"It took 26 years. It hit the top in December 2020."],
+  ["Which song was UK Christmas No.1 in both 1975 and 1991?",["\"Bohemian Rhapsody\"","\"Imagine\"","\"Mull of Kintyre\"","\"Merry Xmas Everybody\""],0,"It returned to No.1 after Freddie Mercury's death in 1991."],
+  ["Which singer had solo UK Christmas No.1s in 1988, 1990 and 1999?",["George Michael","Cliff Richard","Robbie Williams","Elton John"],1,"\"Mistletoe and Wine\", \"Saviour's Day\" and \"The Millennium Prayer\"."],
+  ["Which two stars teamed up on the 2021 single \"Merry Christmas\"?",["Ed Sheeran and Elton John","Adele and Sam Smith","Michael Bublé and Kylie","Robbie Williams and Tom Jones"],0,"It was No.1 the week before Christmas, then lost out to LadBaby on the big week."],
+  ["\"The Christmas Song\" (chestnuts roasting) was written in 1945 during what?",["A blizzard","A summer heatwave","A train journey","A war-time blackout"],1,"Mel Tormé and Bob Wells tried to stay cool by thinking about winter."],
+  ["How old was \"Last Christmas\" when it finally reached UK No.1?",["16 years","26 years","36 years","46 years"],2,"Released in 1984, it reached No.1 on New Year's Day 2021."]
+ ]}
+];
+
+const QUIZZES = {
+  food: { id:"food", title:"The Christmas food brand quiz", short:"Food brands", sub:"Britain, Luxembourg and Texas",
+    desc:"Famous food brands from three homes.", pic:"pic-uk", rounds:FOOD_ROUNDS, store:"xmasQuizBoard",
+    cols:["GB","LU","TX"], good:"You know your shelves.", poor:"More supermarket trips needed." },
+  songs: { id:"songs", title:"The Christmas songs quiz", short:"Christmas songs", sub:"UK and US Christmas hits",
+    desc:"Artists, missing title words and chart records.", pic:"pic-notes", rounds:SONG_ROUNDS, store:"xmasQuizBoard-songs",
+    cols:["R1","R2","R3"], good:"You know your Christmas hits.", poor:"Time to put the Christmas playlist on." }
+};
+
 const app = document.getElementById("app");
 const pic = (id, cls="pic") => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 const flag = id => `<svg role="img" aria-hidden="true"><use href="#${id}"/></svg>`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtTime = s => s < 60 ? `${s.toFixed(0)}s` : `${Math.floor(s/60)}m ${String(Math.round(s%60)).padStart(2,"0")}s`;
+const HOLLY = '<svg class="holly" aria-hidden="true"><use href="#holly"/></svg>';
+const iconOf = R => R.flag ? flag(R.flag) : `<svg aria-hidden="true" viewBox="0 0 120 120"><use href="#${R.icon}"/></svg>`;
 
-/* Scoreboard travels in the link: #b=<base64 json> of [{n,r:[uk,lu,tx],t}] */
-function readBoard(){
+/* Scoreboard travels in the link: #q=<quiz>&b=<base64 json> of [{n,r:[a,b,c],t}]. No q means the food quiz. */
+const validEntries = arr => Array.isArray(arr) ? arr.filter(e => e && typeof e.n==="string" && Array.isArray(e.r) && e.r.length===3).slice(0,30) : [];
+function hashQuiz(){ const m = location.hash.match(/q=([a-z]+)/); return m && QUIZZES[m[1]] ? m[1] : "food"; }
+function readBoard(qid){
   const m = location.hash.match(/b=([^&]+)/);
-  if(!m) return [];
-  try{
-    const json = decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/"))));
-    const arr = JSON.parse(json);
-    return Array.isArray(arr) ? arr.filter(e => e && typeof e.n==="string" && Array.isArray(e.r)).slice(0,30) : [];
-  }catch(e){ return []; }
+  if(!m || hashQuiz() !== qid) return [];
+  try{ return validEntries(JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))))); }catch(e){ return []; }
 }
-/* Last board seen on this device, so the leaderboard link works from the plain address too */
-const STORE = "xmasQuizBoard";
-function saveLocal(board){ try{ localStorage.setItem(STORE, JSON.stringify(board)); }catch(e){} }
-function readLocal(){ try{ const a = JSON.parse(localStorage.getItem(STORE) || "[]"); return Array.isArray(a) ? a.filter(e => e && typeof e.n==="string" && Array.isArray(e.r)) : []; }catch(e){ return []; } }
-function clearLocal(){ try{ localStorage.removeItem(STORE); }catch(e){} }
-function currentBoard(){
-  const fromLink = readBoard();
-  if(fromLink.length){ saveLocal(fromLink); return { board:fromLink, source:"link" }; }
-  return { board:readLocal(), source:"device" };
+function saveLocal(qid, board){ try{ localStorage.setItem(QUIZZES[qid].store, JSON.stringify(board)); }catch(e){} }
+function readLocal(qid){ try{ return validEntries(JSON.parse(localStorage.getItem(QUIZZES[qid].store) || "[]")); }catch(e){ return []; } }
+function clearLocal(qid){ try{ localStorage.removeItem(QUIZZES[qid].store); }catch(e){} }
+function currentBoard(qid){
+  const fromLink = readBoard(qid);
+  if(fromLink.length){ saveLocal(qid, fromLink); return { board:fromLink, source:"link" }; }
+  return { board:readLocal(qid), source:"device" };
 }
-function boardLink(board){
+function boardLink(qid, board){
   const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(board)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-  return location.href.split("#")[0] + "#b=" + b64;
+  return location.href.split("#")[0] + "#q=" + qid + "&b=" + b64;
 }
 const total = e => e.r.reduce((a,b)=>a+b,0);
 const sortBoard = b => [...b].sort((x,y)=> total(y)-total(x) || x.t-y.t);
 
-function boardTable(board, me){
+function boardTable(qid, board, me){
   if(!board.length) return "";
+  const Q = QUIZZES[qid];
   const rows = sortBoard(board).map((e,i)=>`<tr class="${me && e.n.toLowerCase()===me.toLowerCase() ? "me":""}">
-    <td>${i+1}</td><td>${esc(e.n)}</td><td>${e.r[0]}</td><td>${e.r[1]}</td><td>${e.r[2]}</td><td><strong>${total(e)}</strong></td><td>${fmtTime(e.t)}</td></tr>`).join("");
-  return `<table><thead><tr><th>#</th><th>Player</th><th title="Britain">GB</th><th title="Luxembourg">LU</th><th title="Texas">TX</th><th>Total</th><th>Time</th></tr></thead><tbody>${rows}</tbody></table>`;
+    <td>${i+1}</td><td>${esc(e.n)}</td><td>${+e.r[0]||0}</td><td>${+e.r[1]||0}</td><td>${+e.r[2]||0}</td><td><strong>${total(e)}</strong></td><td>${fmtTime(+e.t||0)}</td></tr>`).join("");
+  return `<div class="tablewrap"><table><thead><tr><th>#</th><th>Team</th>${Q.cols.map((c,i)=>`<th title="${esc(Q.rounds[i].name)}">${c}</th>`).join("")}<th>Total</th><th>Time</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 let state;
-function start(name){
-  state = { name, round:0, q:0, scores:[0,0,0], time:0, timer:null, left:SECONDS, startedAt:0, answered:false };
+function start(qid, name){
+  state = { qid, name, round:0, q:0, scores:[0,0,0], time:0, timer:null, left:SECONDS, startedAt:0, answered:false };
   roundIntro();
 }
+const Q = () => QUIZZES[state.qid];
+const ROUNDS = () => Q().rounds;
 
-function leaderboard(){
-  const { board, source } = currentBoard();
+function leaderboard(qid){
+  const { board, source } = currentBoard(qid), QZ = QUIZZES[qid];
   app.innerHTML = `<section class="label title">
-    <svg class="holly" aria-hidden="true"><use href="#holly"/></svg>
-    <h1 style="font-size:clamp(34px,8vw,48px)">Leaderboard</h1>
-    <div class="flags">${flag("f-uk")}${flag("f-lu")}${flag("f-tx")}</div>
-    ${board.length ? `<div class="board">${boardTable(board)}</div>
+    ${HOLLY}
+    ${pic(QZ.pic)}
+    <h1 style="font-size:clamp(30px,7vw,42px)">Leaderboard</h1>
+    <div class="sub">${QZ.title}</div>
+    ${board.length ? `<div class="board">${boardTable(qid, board)}</div>
       <div class="hint">${source==="link" ? "Scores from the link you opened." : "The last scores seen on this device. Open the newest link from the family chat to update them."}</div>`
-    : `<p>No scores yet. When someone finishes, they tap Share scores and send the link round. Open that link and the scores show here.</p>`}
+    : `<p>No scores yet. When a team finishes, they tap Share scores and send the link round. Open that link and the scores show here.</p>`}
     <div class="actions">
-      <button class="btn" id="back">Back to the quiz</button>
+      <button class="btn" id="back">Back to the quizzes</button>
       ${board.length && source==="device" ? `<button class="btn ghost" id="clr">Clear scores on this device</button>` : ""}
     </div>
   </section>`;
   const back = document.getElementById("back"); back.focus();
   back.onclick = home;
   const clr = document.getElementById("clr");
-  if(clr) clr.onclick = () => { clearLocal(); leaderboard(); };
+  if(clr) clr.onclick = () => { clearLocal(qid); leaderboard(qid); };
 }
 
 function home(){
-  const board = currentBoard().board;
+  const linked = hashQuiz();
+  const card = QZ => {
+    const n = currentBoard(QZ.id).board.length;
+    return `<div class="choice${location.hash.includes("b=") && linked===QZ.id ? " hot":""}">
+      ${pic(QZ.pic, "cpic")}
+      <h2>${QZ.short}</h2>
+      <p>${QZ.desc}</p>
+      <button class="btn" type="button" data-play="${QZ.id}">Play</button>
+      <button class="btn ghost" type="button" data-lb="${QZ.id}">Leaderboard${n ? ` (${n})` : ""}</button>
+    </div>`;
+  };
   app.innerHTML = `<section class="label title">
-    <svg class="holly" aria-hidden="true"><use href="#holly"/></svg>
-    <h1>The Christmas food brand quiz</h1>
-    <div class="sub">Britain, Luxembourg and Texas</div>
-    <div class="flags">${flag("f-uk")}${flag("f-lu")}${flag("f-tx")}</div>
-    <p>Three rounds of 10 questions on famous food brands. You get 20 seconds for each one.</p>
-    <form class="field" id="f">
+    ${HOLLY}
+    <h1>Family Christmas quiz night</h1>
+    <div class="sub">Two quizzes, three rounds each</div>
+    <p>Every question has 20 seconds on the clock. Enter your team name, then pick a quiz.</p>
+    <div class="field">
       <label for="nm" style="position:absolute;left:-9999px">Team name</label>
       <input id="nm" maxlength="20" placeholder="Enter Team Name" autocomplete="off">
-      <button class="btn" type="submit">Start quiz</button>
-    </form>
+    </div>
     <div class="error" id="err"></div>
-    <div class="actions" style="margin-top:6px"><button class="btn ghost" id="lb" type="button">View leaderboard${board.length ? ` (${board.length} ${board.length===1?"player":"players"})` : ""}</button></div>
-    ${board.length ? `
-      <div class="hint">Play, then share the link again so the next person sees everyone's scores.</div>` : `
-      <ol class="howto">
-        <li>Everyone plays on their own phone, or takes turns on one.</li>
-        <li>When you finish, tap Share scores and send the link to the next player.</li>
-        <li>Each new link carries everyone's scores, so the last player sees the full leaderboard.</li>
-      </ol>`}
+    <div class="choices">${card(QUIZZES.food)}${card(QUIZZES.songs)}</div>
+    <ol class="howto">
+      <li>Everyone plays on their own phone, or takes turns on one.</li>
+      <li>When your team finishes, tap Share scores and send the link to the next team.</li>
+      <li>Each new link carries everyone's scores, so the last team sees the full leaderboard.</li>
+    </ol>
   </section>
   <footer>1 point per correct answer. Ties are split by total time taken.</footer>`;
   const nm = document.getElementById("nm");
-  nm.focus();
-  document.getElementById("lb").onclick = leaderboard;
-  document.getElementById("f").onsubmit = e => {
-    e.preventDefault();
+  if(state && state.name) nm.value = state.name;
+  app.querySelectorAll("[data-lb]").forEach(b => b.onclick = () => leaderboard(b.dataset.lb));
+  app.querySelectorAll("[data-play]").forEach(b => b.onclick = () => {
     const n = nm.value.trim();
     if(!n){ document.getElementById("err").textContent = "Enter a team name to start."; nm.focus(); return; }
-    start(n);
-  };
+    start(b.dataset.play, n);
+  });
+  nm.addEventListener("keydown", e => { if(e.key==="Enter"){ e.preventDefault(); app.querySelector(`[data-play="${linked}"]`).click(); } });
+  nm.focus();
 }
 
 function roundIntro(){
-  const R = ROUNDS[state.round];
+  const R = ROUNDS()[state.round];
   app.innerHTML = `<section class="label round">
-    <svg class="holly" aria-hidden="true"><use href="#holly"/></svg>
-    ${pic("pic-"+R.key)}
-    <div class="flags">${flag(R.flag)}</div>
-    <div class="num">Round ${state.round+1} of 3</div>
+    ${HOLLY}
+    ${pic(R.pic || "pic-"+R.key)}
+    ${R.flag ? `<div class="flags">${flag(R.flag)}</div>` : ""}
+    <div class="num">${Q().short}: round ${state.round+1} of 3</div>
     <h2>${R.name}</h2>
     <p>${R.blurb}</p>
     <button class="btn" id="go">Start round ${state.round+1}</button>
@@ -382,15 +477,15 @@ function roundIntro(){
 }
 
 function question(){
-  const R = ROUNDS[state.round], [text, opts] = R.qs[state.q];
+  const R = ROUNDS()[state.round], [text, opts] = R.qs[state.q];
   state.answered = false; state.left = SECONDS; state.startedAt = performance.now();
   app.innerHTML = `
-  <div class="topbar"><span>${R.name}: question ${state.q+1} of 10</span><span class="score">${state.scores[state.round]} pts</span></div>
+  <div class="topbar"><span>${R.name.replace(/\?$/,"")}: question ${state.q+1} of 10</span><span class="score">${state.scores[state.round]} pts</span></div>
   <div class="ribbon" id="rib"><span id="ribfill"></span></div>
   <section class="label q">
-    <svg class="holly" aria-hidden="true"><use href="#holly"/></svg>
+    ${HOLLY}
     <div class="clock" id="clock" aria-label="Seconds left">${SECONDS}</div>
-    <div class="brandof">${flag(R.flag)} ${R.name}</div>
+    <div class="brandof">${iconOf(R)} ${R.name}</div>
     <h2>${esc(text)}</h2>
     <div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${"ABCD"[i]}</b><span>${esc(o)}</span></button>`).join("")}</div>
     <div class="reveal" id="rev"></div>
@@ -412,7 +507,7 @@ function question(){
 function answer(i){
   if(state.answered) return;
   state.answered = true; clearInterval(state.timer);
-  const R = ROUNDS[state.round], [, opts, correct, fact] = R.qs[state.q];
+  const R = ROUNDS()[state.round], [, opts, correct, fact] = R.qs[state.q];
   const used = Math.min(SECONDS, (performance.now()-state.startedAt)/1000);
   state.time += used;
   const ok = i === correct;
@@ -454,55 +549,57 @@ function stars(n, max){
   const k = Math.round(n/max*5);
   return `<div class="stars" aria-label="${k} of 5 stars">${[0,1,2,3,4].map(i=>`<svg fill="${i<k ? "var(--gold)" : "#d8cfb8"}"><use href="#star"/></svg>`).join("")}</div>`;
 }
-const cheer = (n,max) => { const p=n/max; return p===1?"Perfect! Santa is impressed.":p>=.8?"Brilliant. You know your shelves.":p>=.5?"Solid effort. Pass the mince pies.":p>=.3?"Room for improvement. More supermarket trips needed.":"Coal in the stocking this time."; };
+const cheer = (n,max) => { const p=n/max, QZ=Q(); return p===1?"Perfect! Santa is impressed.":p>=.8?"Brilliant. "+QZ.good:p>=.5?"Solid effort. Pass the mince pies.":p>=.3?"Room for improvement. "+QZ.poor:"Coal in the stocking this time."; };
 
 function roundResult(){
-  const R = ROUNDS[state.round], s = state.scores[state.round], last = state.round === 2;
+  const R = ROUNDS()[state.round], s = state.scores[state.round], last = state.round === 2;
   app.innerHTML = `<section class="label result">
-    <svg class="holly" aria-hidden="true"><use href="#holly"/></svg>
+    ${HOLLY}
     ${pic("pic-gift")}
-    <div class="flags">${flag(R.flag)}</div>
-    <div class="num" style="color:#6b6357;font-weight:600">${R.name} round score</div>
+    ${R.flag ? `<div class="flags">${flag(R.flag)}</div>` : ""}
+    <div class="num" style="color:#6b6357;font-weight:600">${R.name}: round score</div>
     <div class="big">${s}</div><div class="of">out of 10</div>
     ${stars(s,10)}
     <p>${cheer(s,10)}</p>
     <p style="margin-bottom:22px">Running total: <strong>${state.scores.reduce((a,b)=>a+b,0)}</strong> of ${(state.round+1)*10}</p>
-    <button class="btn" id="nx">${last ? "See final score" : `Go to round ${state.round+2}: ${ROUNDS[state.round+1].name}`}</button>
+    <button class="btn" id="nx">${last ? "See final score" : `Go to round ${state.round+2}: ${ROUNDS()[state.round+1].name}`}</button>
   </section>`;
   const nx = document.getElementById("nx"); nx.focus();
   nx.onclick = () => { if(last) final(); else { state.round++; roundIntro(); } };
 }
 
 function final(){
+  const qid = state.qid, QZ = Q();
   const tot = state.scores.reduce((a,b)=>a+b,0);
-  let board = currentBoard().board.filter(e => e.n.toLowerCase() !== state.name.toLowerCase());
+  let board = currentBoard(qid).board.filter(e => e.n.toLowerCase() !== state.name.toLowerCase());
   board.push({ n:state.name, r:state.scores, t:Math.round(state.time) });
   board = sortBoard(board);
-  const link = boardLink(board);
+  const link = boardLink(qid, board);
   history.replaceState(null, "", link);
-  saveLocal(board);
+  saveLocal(qid, board);
   const rank = board.findIndex(e => e.n === state.name) + 1;
   app.innerHTML = `<section class="label result">
-    <svg class="holly" aria-hidden="true"><use href="#holly"/></svg>
+    ${HOLLY}
     ${pic("pic-tree")}
     <h2 style="color:var(--pine);font-size:26px">Well played, ${esc(state.name)}</h2>
+    <div class="of" style="margin-top:4px">${QZ.title}</div>
     <div class="big" style="margin-top:12px">${tot}</div><div class="of">out of 30, in ${fmtTime(state.time)}</div>
     ${stars(tot,30)}
     <p>${cheer(tot,30)}${board.length>1 ? ` You're ${rank===1?"top of the table":"number "+rank+" of "+board.length}.` : ""}</p>
-    <div class="rounds">${ROUNDS.map((R,i)=>`<div>${flag(R.flag)}<strong>${state.scores[i]}/10</strong><span>${R.name}</span></div>`).join("")}</div>
-    <div class="board"><h3>Leaderboard</h3>${boardTable(board, state.name)}</div>
+    <div class="rounds">${ROUNDS().map((R,i)=>`<div>${iconOf(R)}<strong>${state.scores[i]}/10</strong><span>${R.name}</span></div>`).join("")}</div>
+    <div class="board"><h3>Leaderboard</h3>${boardTable(qid, board, state.name)}</div>
     <div class="actions">
       <button class="btn" id="share">Share scores</button>
-      <button class="btn ghost" id="again">Next player</button>
+      <button class="btn ghost" id="again">Back to the quizzes</button>
     </div>
     <div class="toast" id="toast"></div>
-    <div class="hint">Send this link to the next player. Their score gets added to the table.</div>
+    <div class="hint">Send this link to the next team. Their score gets added to the table.</div>
   </section>`;
   document.getElementById("share").onclick = async () => {
     const t = document.getElementById("toast");
-    const text = `${state.name} scored ${tot}/30 in the Christmas food brand quiz. Can you beat it?`;
+    const text = `${state.name} scored ${tot}/30 in ${QZ.title.replace(/^The /,"the ")}. Can you beat it?`;
     try{
-      if(navigator.share){ await navigator.share({ title:"Christmas food brand quiz", text, url:link }); return; }
+      if(navigator.share){ await navigator.share({ title:QZ.title, text, url:link }); return; }
       await navigator.clipboard.writeText(`${text} ${link}`);
       t.textContent = "Link copied. Paste it into the family chat.";
     }catch(e){
@@ -513,6 +610,7 @@ function final(){
   document.getElementById("again").onclick = home;
   document.getElementById("share").focus();
 }
+
 
 /* Fairy lights */
 (function(){
