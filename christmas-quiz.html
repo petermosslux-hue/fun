@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Family Christmas quiz night</title>
-<meta name="description" content="Two Christmas quizzes: food brands from Britain, Luxembourg and Texas, and UK and US Christmas songs. 20 seconds a question.">
+<meta name="description" content="Three Christmas quizzes: food brands, Christmas songs and Christmas around the world. 20 seconds a question.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Karla:wght@400;600;800&display=swap" rel="stylesheet">
@@ -143,16 +143,24 @@ main{padding-top:58px}
 @keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(.4); opacity:0}}
 .ground{position:fixed; left:0; right:0; bottom:0; height:70px; z-index:0; pointer-events:none}
 .ground svg{width:100%; height:70px; display:block}
-.choices{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:8px 0 4px}
+.choices{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:8px 0 4px}
 .choice{border:2px solid #d8cfb8; border-radius:6px; padding:14px 10px 12px; display:flex; flex-direction:column; align-items:center; gap:8px; background:#fffdf6}
 .choice.hot{border-color:var(--gold); box-shadow:0 0 0 3px #f3e4b3}
 .choice .cpic{width:72px; height:72px}
 .choice h2{font-size:20px; color:var(--cranberry)}
 .choice p{font-size:14px; margin:0; color:#4a443b}
+.choice .ctext{text-align:center}
+.choice .cbtns{display:flex; flex-direction:column; gap:8px; width:100%; margin-top:auto}
 .choice .btn{width:100%; padding:10px 8px}
+@media (max-width:560px){
+  .choices{grid-template-columns:1fr}
+  .choice{display:grid; grid-template-columns:64px 1fr; column-gap:14px; row-gap:10px; align-items:center; padding:12px}
+  .choice .cpic{width:64px; height:64px}
+  .choice .ctext{text-align:left}
+  .choice .cbtns{grid-column:1/-1; flex-direction:row}
+}
 .field input{max-width:none}
 .tablewrap{overflow-x:auto}
-@media (max-width:380px){ .choices{grid-template-columns:1fr} }
 @media (prefers-reduced-motion: reduce){ .bulb,.burst{animation:none} .burst{display:none}
  .q .clock.low{animation:none} .ribbon span{transition:none} }
 </style>
@@ -243,6 +251,17 @@ main{padding-top:58px}
       <path d="M34,30 C40,22 50,20 56,26" stroke="#fff" stroke-width="4" fill="none" opacity=".5" stroke-linecap="round"/>
       <path d="M60,18 C46,2 30,8 40,16 C44,20 54,20 60,18 Z M60,18 C74,2 90,8 80,16 C76,20 66,20 60,18 Z" fill="#c8102e" stroke="#8c1020" stroke-width="1.5"/>
       <circle cx="60" cy="18" r="5" fill="#8c1020"/>
+    </symbol>
+    <symbol id="pic-globe" viewBox="0 0 120 120"><!-- Globe in a Santa hat -->
+      <rect x="54" y="98" width="12" height="8" fill="#8a6d3b"/><rect x="40" y="104" width="40" height="6" rx="3" fill="#6b4f24"/>
+      <circle cx="60" cy="64" r="34" fill="#3f8fd2"/>
+      <path d="M38,48 C44,40 52,44 56,50 C60,56 52,60 48,66 C44,72 36,70 32,62 C30,56 33,52 38,48 Z" fill="#3b9a5c"/>
+      <path d="M66,42 C74,38 86,44 90,54 C92,62 86,64 80,62 C74,60 70,66 72,74 C74,82 66,88 62,82 C58,76 62,68 60,60 C58,52 60,46 66,42 Z" fill="#3b9a5c"/>
+      <path d="M48,84 C54,82 58,88 56,94 C52,96 46,92 48,84 Z" fill="#3b9a5c"/>
+      <circle cx="60" cy="64" r="34" fill="none" stroke="#2a6aa3" stroke-width="2"/>
+      <path d="M30,40 C34,18 56,6 76,14 C88,18 96,28 98,38 L90,40 C88,32 82,26 76,28 C80,36 80,40 80,40 Z" fill="#c8102e"/>
+      <rect x="28" y="36" width="56" height="10" rx="5" fill="#fff"/>
+      <circle cx="97" cy="42" r="7" fill="#fff"/>
     </symbol>
     <symbol id="pic-tree" viewBox="0 0 120 120">
       <rect x="54" y="96" width="12" height="14" fill="#6b3a1f"/>
@@ -342,13 +361,55 @@ const SONG_ROUNDS = [
  ]}
 ];
 
+const WORLD_ROUNDS = [
+ { key:"europe", name:"Europe", blurb:"Witches, Yule cats, carp in the bath and a log that drops presents.", icon:"pic-lu", pic:"pic-lu", qs:[
+  ["In Luxembourg, Kleeschen (St Nicholas) brings presents on which date?",["6 December","24 December","25 December","6 January"],0,"Children leave their slippers by the bedroom door. His scary helper, the Houseker, brings twigs for anyone who's been naughty."],
+  ["In Iceland, which Christmas creature is said to eat people who don't get new clothes for Christmas?",["The Yule Goat","The Yule Cat","The Yule Troll","The Yule Bear"],1,"Icelandic children also get visits from 13 mischievous Yule Lads in the nights before Christmas."],
+  ["What do some Norwegian families hide on Christmas Eve to stop witches stealing them?",["Their shoes","Their brooms","Their spoons","Their candles"],1,"Witches were said to fly about on Christmas Eve looking for something to ride."],
+  ["In Catalonia, children hit the Caga Tió with sticks until it \"drops\" presents. What is it?",["A donkey piñata","A smiling wooden log","A straw goat","A snowman"],1,"He wears a red hat and is \"fed\" from early December. Catalan nativity scenes also hide a caganer, a little figure caught doing his business."],
+  ["In Italy, who flies on a broomstick with presents on the night of 5 January?",["La Befana","Babbo Natale","Gesù Bambino","Krampus"],0,"She's a kindly old witch. Naughty children get coal, often made of black sugar."],
+  ["At 3pm on Christmas Eve, millions of Swedes sit down to watch what?",["The King's speech","A Donald Duck cartoon special","The Snowman","Ski jumping"],1,"The 1958 Disney special has been shown every Christmas Eve for more than 60 years."],
+  ["Many Czech families keep what in the bathtub for a few days before Christmas?",["A goose","A live carp","The Christmas tree","The presents"],1,"The carp is the star of Christmas Eve dinner, often fried and served with potato salad."],
+  ["In Ukraine, what is a traditional Christmas tree decoration?",["Spider webs","Fish bones","Paper boats","Pickles"],0,"A legend tells of spiders decorating a poor family's tree with webs that turned to silver and gold by morning."],
+  ["In Austria and the Alps, which horned creature comes with St Nicholas to scare naughty children?",["Krampus","The Grinch","Jack Frost","A Yule Lad"],0,"Krampus runs are held in early December, with people in hairy costumes and huge horned masks."],
+  ["Christmas crackers were invented in Victorian London by a what?",["Sweet maker","Fireworks maker","Toy maker","Baker"],0,"Tom Smith wrapped sweets in twists of paper with a note inside, then added the bang."]
+ ]},
+ { key:"americas", name:"The Americas and Oceania", blurb:"Tamales, roller skates, kangaroos and Santa's postcode.", icon:"pic-tx", pic:"pic-tx", qs:[
+  ["Which food do many Texan families make together at Christmas, often at a party called a tamalada?",["Tamales","Brisket","Chili","Pecan pie"],0,"Making dozens of tamales is a team job, from spreading the masa to folding the corn husks."],
+  ["In Mexico, Las Posadas re-enacts Mary and Joseph's search for somewhere to stay. How many nights does it last?",["3","7","9","12"],2,"It runs from 16 to 24 December and usually ends with a piñata."],
+  ["In Caracas, Venezuela, how did people famously travel to early morning Christmas Mass?",["On roller skates","On horseback","By boat","On stilts"],0,"Some streets were closed to cars so the skaters could get to church safely."],
+  ["In the Australian Christmas song \"Six White Boomers\", what pulls Santa's sleigh?",["Kangaroos","Koalas","Emus","Wombats"],0,"Christmas in Australia falls in summer, so plenty of families head to the beach."],
+  ["Canada Post gives Santa his own postcode. What is it?",["H0H 0H0","N0R 7H1","S4N 7A1","X0X 0X0"],0,"Volunteer elves help answer more than a million letters to Santa each year."],
+  ["In Guatemala on 7 December, people burn rubbish and a figure of whom?",["The devil","Santa","A witch","A dragon"],0,"La Quema del Diablo is about clearing out the bad things before Christmas."],
+  ["New Zealand's pōhutukawa is called the New Zealand Christmas tree. Why?",["It has bright red flowers in December","It smells of cinnamon","It grows in a perfect cone","Its leaves turn gold in winter"],0,"December is summer in New Zealand, so the red blossom arrives right on time."],
+  ["The Elf on the Shelf tradition began with a book published in which year?",["1955","1985","2005","2015"],2,"The elf reports back to Santa each night and turns up somewhere new each morning."],
+  ["Which US state has a town called Santa Claus?",["Alaska","Indiana","Texas","Vermont"],1,"Its post office receives thousands of letters to Santa every year. Alaska has a town called North Pole."],
+  ["The poinsettia comes from Mexico. Who is it named after?",["The first US ambassador to Mexico","A Spanish king","A French botanist","A Texas governor"],0,"Joel Poinsett brought it to the US in the 1820s. In Mexico it's the flor de Nochebuena, the Christmas Eve flower."]
+ ]},
+ { key:"world", name:"Asia, Africa and the world", blurb:"KFC in Japan, Christmas in September and who doesn't celebrate at all.", icon:"pic-globe", pic:"pic-globe", qs:[
+  ["Roughly what share of the world's people are Christian?",["About 1 in 10","About 3 in 10","About half","About 7 in 10"],1,"About 2.3 billion people, or 29%, according to Pew Research (2020). Plenty of the other 7 in 10 celebrate anyway as a fun cultural holiday, like in Japan, while for many others 25 December is a normal day."],
+  ["In Japan, where few people are Christian, what is the famous Christmas meal?",["KFC fried chicken","Sushi","Roast turkey","Ramen"],0,"It started with KFC's 1974 \"Kentucky for Christmas\" campaign. People pre-order weeks ahead, and Christmas Eve is KFC Japan's busiest day of the year."],
+  ["The Philippines has the world's longest Christmas season. When does it start?",["1 December","1 November","In September","On Boxing Day"],2,"Carols start with the \"-ber\" months. Homes hang parols, star-shaped lanterns."],
+  ["Ethiopian Orthodox Christians celebrate Christmas, called Genna, on which date?",["25 December","1 January","7 January","19 January"],2,"They follow the old Julian calendar, like Russian Orthodox Christians. Genna is also a hockey-like game played that day."],
+  ["In Russia, presents come from Ded Moroz (Grandfather Frost). Who helps him?",["His granddaughter, the Snow Maiden","A talking bear","Twelve elves","A reindeer called Boris"],0,"Ded Moroz mainly brings presents at New Year."],
+  ["In China, a popular Christmas Eve present is a wrapped what?",["Apple","Orange","Mooncake","Pear"],0,"Christmas Eve is \"ping'an ye\" (peaceful night), and \"pingguo\", the word for apple, sounds similar."],
+  ["In parts of India, what might be decorated instead of a fir tree?",["A mango or banana tree","A cactus","A palm-leaf pyramid","A bamboo ladder"],0,"Fir trees are hard to find, so families decorate what grows nearby."],
+  ["Christmas in South Africa is in midsummer. How is Christmas lunch often cooked?",["On a braai (barbecue)","In a pit dug in the sand","In a slow cooker overnight","Over a beach bonfire"],0,"Many families eat outdoors, and plenty head to the beach."],
+  ["Many Jewish families in the US have a well-known Christmas Day tradition. What is it?",["Chinese food and a film","Ice skating","A pancake breakfast","A trip to the zoo"],0,"Chinese restaurants and cinemas are among the few places open on 25 December."],
+  ["Malaysia is a mainly Muslim country. What is Christmas Day there?",["A national public holiday","A normal working day","Banned","Moved to January"],0,"Shopping malls go big on decorations, and people of all faiths join in."]
+ ]}
+];
+
 const QUIZZES = {
   food: { id:"food", title:"The Christmas food brand quiz", short:"Food brands", sub:"Britain, Luxembourg and Texas",
     desc:"Famous food brands from three homes.", pic:"pic-uk", rounds:FOOD_ROUNDS, store:"xmasQuizBoard",
     cols:["GB","LU","TX"], good:"You know your shelves.", poor:"More supermarket trips needed." },
   songs: { id:"songs", title:"The Christmas songs quiz", short:"Christmas songs", sub:"UK and US Christmas hits",
     desc:"Artists, missing title words and chart records.", pic:"pic-notes", rounds:SONG_ROUNDS, store:"xmasQuizBoard-songs",
-    cols:["R1","R2","R3"], good:"You know your Christmas hits.", poor:"Time to put the Christmas playlist on." }
+    cols:["R1","R2","R3"], good:"You know your Christmas hits.", poor:"Time to put the Christmas playlist on." },
+  world: { id:"world", title:"The Christmas around the world quiz", short:"Around the world", sub:"Traditions from every continent",
+    desc:"Traditions from Iceland to Japan.", pic:"pic-globe", rounds:WORLD_ROUNDS, store:"xmasQuizBoard-world",
+    cols:["EU","AM","WD"], good:"A true globetrotter.", poor:"Time to spin the globe." }
 };
 
 const app = document.getElementById("app");
@@ -356,6 +417,7 @@ const pic = (id, cls="pic") => `<svg class="${cls}" aria-hidden="true"><use href
 const flag = id => `<svg role="img" aria-hidden="true"><use href="#${id}"/></svg>`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtTime = s => s < 60 ? `${s.toFixed(0)}s` : `${Math.floor(s/60)}m ${String(Math.round(s%60)).padStart(2,"0")}s`;
+const clearBursts = () => document.querySelectorAll(".burst").forEach(n => n.remove());
 const HOLLY = '<svg class="holly" aria-hidden="true"><use href="#holly"/></svg>';
 const iconOf = R => R.flag ? flag(R.flag) : `<svg aria-hidden="true" viewBox="0 0 120 120"><use href="#${R.icon}"/></svg>`;
 
@@ -399,6 +461,7 @@ const Q = () => QUIZZES[state.qid];
 const ROUNDS = () => Q().rounds;
 
 function leaderboard(qid){
+  clearBursts();
   const { board, source } = currentBoard(qid), QZ = QUIZZES[qid];
   app.innerHTML = `<section class="label title">
     ${HOLLY}
@@ -424,28 +487,30 @@ function leaderboard(qid){
 }
 
 function home(){
+  clearBursts();
   const linked = hashQuiz();
   const card = QZ => {
     const n = currentBoard(QZ.id).board.length;
     return `<div class="choice${location.hash.includes("b=") && linked===QZ.id ? " hot":""}">
       ${pic(QZ.pic, "cpic")}
-      <h2>${QZ.short}</h2>
-      <p>${QZ.desc}</p>
-      <button class="btn" type="button" data-play="${QZ.id}">Play</button>
-      <button class="btn ghost" type="button" data-lb="${QZ.id}">Leaderboard${n ? ` (${n})` : ""}</button>
+      <div class="ctext"><h2>${QZ.short}</h2><p>${QZ.desc}</p></div>
+      <div class="cbtns">
+        <button class="btn" type="button" data-play="${QZ.id}">Play</button>
+        <button class="btn ghost" type="button" data-lb="${QZ.id}">Leaderboard${n ? ` (${n})` : ""}</button>
+      </div>
     </div>`;
   };
   app.innerHTML = `<section class="label title">
     ${HOLLY}
     <h1>Family Christmas quiz night</h1>
-    <div class="sub">Two quizzes, three rounds each</div>
+    <div class="sub">Three quizzes, three rounds each</div>
     <p>Every question has 20 seconds on the clock. Enter your team name, then pick a quiz.</p>
     <div class="field">
       <label for="nm" style="position:absolute;left:-9999px">Team name</label>
       <input id="nm" maxlength="20" placeholder="Enter Team Name" autocomplete="off">
     </div>
     <div class="error" id="err"></div>
-    <div class="choices">${card(QUIZZES.food)}${card(QUIZZES.songs)}</div>
+    <div class="choices">${card(QUIZZES.food)}${card(QUIZZES.songs)}${card(QUIZZES.world)}</div>
     <ol class="howto">
       <li>Everyone plays on their own phone, or takes turns on one.</li>
       <li>When your team finishes, tap Share scores and send the link to the next team.</li>
@@ -466,6 +531,7 @@ function home(){
 }
 
 function roundIntro(){
+  clearBursts();
   const R = ROUNDS()[state.round];
   app.innerHTML = `<section class="label round">
     ${HOLLY}
@@ -481,6 +547,7 @@ function roundIntro(){
 }
 
 function question(){
+  clearBursts();
   const R = ROUNDS()[state.round], [text, opts] = R.qs[state.q];
   state.answered = false; state.left = SECONDS; state.startedAt = performance.now();
   app.innerHTML = `
@@ -556,6 +623,7 @@ function stars(n, max){
 const cheer = (n,max) => { const p=n/max, QZ=Q(); return p===1?"Perfect! Santa is impressed.":p>=.8?"Brilliant. "+QZ.good:p>=.5?"Solid effort. Pass the mince pies.":p>=.3?"Room for improvement. "+QZ.poor:"Coal in the stocking this time."; };
 
 function roundResult(){
+  clearBursts();
   const R = ROUNDS()[state.round], s = state.scores[state.round], last = state.round === 2;
   app.innerHTML = `<section class="label result">
     ${HOLLY}
@@ -573,6 +641,7 @@ function roundResult(){
 }
 
 function final(){
+  clearBursts();
   const qid = state.qid, QZ = Q();
   const tot = state.scores.reduce((a,b)=>a+b,0);
   let board = currentBoard(qid).board.filter(e => e.n.toLowerCase() !== state.name.toLowerCase());
