@@ -406,17 +406,21 @@ function leaderboard(qid){
     <h1 style="font-size:clamp(30px,7vw,42px)">Leaderboard</h1>
     <div class="sub">${QZ.title}</div>
     ${board.length ? `<div class="board">${boardTable(qid, board)}</div>
-      <div class="hint">${source==="link" ? "Scores from the link you opened." : "The last scores seen on this device. Open the newest link from the family chat to update them."}</div>`
+      <div class="hint">${source==="link" ? "Scores from the link you opened." : "The last scores seen on this device. Open the newest link from the family chat to update them. Clearing only affects this device."}</div>`
     : `<p>No scores yet. When a team finishes, they tap Share scores and send the link round. Open that link and the scores show here.</p>`}
     <div class="actions">
       <button class="btn" id="back">Back to the quizzes</button>
-      ${board.length && source==="device" ? `<button class="btn ghost" id="clr">Clear scores on this device</button>` : ""}
+      ${board.length ? `<button class="btn ghost" id="clr">Clear these scores</button>` : ""}
     </div>
   </section>`;
   const back = document.getElementById("back"); back.focus();
   back.onclick = home;
   const clr = document.getElementById("clr");
-  if(clr) clr.onclick = () => { clearLocal(qid); leaderboard(qid); };
+  if(clr) clr.onclick = () => {
+    clearLocal(qid);
+    if(readBoard(qid).length) history.replaceState(null, "", location.href.split("#")[0]);
+    leaderboard(qid);
+  };
 }
 
 function home(){
