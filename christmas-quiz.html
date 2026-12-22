@@ -510,12 +510,12 @@ function home(){
       <input id="nm" maxlength="20" placeholder="Enter Team Name" autocomplete="off">
     </div>
     <div class="error" id="err"></div>
-    <div class="choices">${card(QUIZZES.food)}${card(QUIZZES.songs)}${card(QUIZZES.world)}</div>
-    <ol class="howto">
+    <ol class="howto" style="margin:0 0 16px">
       <li>Everyone plays on their own phone, or takes turns on one.</li>
       <li>When your team finishes, tap Share scores and send the link to the next team.</li>
       <li>Each new link carries everyone's scores, so the last team sees the full leaderboard.</li>
     </ol>
+    <div class="choices">${card(QUIZZES.food)}${card(QUIZZES.songs)}${card(QUIZZES.world)}</div>
   </section>
   <footer>1 point per correct answer. Ties are split by total time taken.</footer>`;
   const nm = document.getElementById("nm");
