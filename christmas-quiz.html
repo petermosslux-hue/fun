@@ -24,7 +24,7 @@ body{
   overflow-x:hidden;
 }
 #snow{position:fixed; inset:0; pointer-events:none; z-index:0}
-main{position:relative; z-index:1; max-width:640px; margin:0 auto; padding:28px 16px 48px}
+main{position:relative; z-index:1; max-width:640px; margin:0 auto; padding:28px 16px 96px}
 h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif; font-weight:400; line-height:1.1; margin:0}
 button{font:inherit; cursor:pointer}
 :focus-visible{outline:3px solid var(--gold); outline-offset:3px}
@@ -128,11 +128,32 @@ tr.me td{background:#f3e4b3; font-weight:800}
 .howto{margin-top:18px; font-size:14px; color:#6b6357; text-align:left}
 .howto li{margin-bottom:4px}
 footer{text-align:center; color:rgba(238,245,242,.6); font-size:13px; margin-top:26px}
-@media (prefers-reduced-motion: reduce){ .q .clock.low{animation:none} .ribbon span{transition:none} }
+/* Festive extras */
+.lights{position:fixed; top:0; left:0; right:0; height:46px; z-index:2; pointer-events:none}
+.lights svg{width:100%; height:46px; display:block}
+.bulb{animation:twinkle 2.4s ease-in-out infinite}
+.bulb:nth-of-type(3n){animation-delay:.8s} .bulb:nth-of-type(3n+1){animation-delay:1.6s}
+@keyframes twinkle{50%{opacity:.35}}
+main{padding-top:58px}
+.holly{position:absolute; width:74px; height:58px; top:-26px; left:-18px; z-index:2; pointer-events:none}
+.q .holly{left:-16px}
+.pic{display:block; margin:0 auto 6px; width:120px; height:120px}
+.result .pic{width:96px; height:96px}
+.burst{position:fixed; pointer-events:none; z-index:5; width:22px; height:22px; fill:var(--gold); animation:burst .9s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(.4); opacity:0}}
+.ground{position:fixed; left:0; right:0; bottom:0; height:70px; z-index:0; pointer-events:none}
+.ground svg{width:100%; height:70px; display:block}
+@media (prefers-reduced-motion: reduce){ .bulb,.burst{animation:none} .burst{display:none}
+ .q .clock.low{animation:none} .ribbon span{transition:none} }
 </style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
+<div class="lights" id="lights" aria-hidden="true"></div>
+<div class="ground" aria-hidden="true"><svg viewBox="0 0 400 70" preserveAspectRatio="none">
+  <path d="M0,40 C60,20 120,48 200,34 C280,20 340,46 400,30 L400,70 L0,70 Z" fill="#e9f2ee"/>
+  <path d="M0,52 C80,40 150,60 230,50 C300,42 360,58 400,50 L400,70 L0,70 Z" fill="#fff"/>
+</svg></div>
 <main id="app" aria-live="polite"></main>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -151,6 +172,53 @@ footer{text-align:center; color:rgba(238,245,242,.6); font-size:13px; margin-top
     <symbol id="f-tx" viewBox="0 0 60 40">
       <rect width="60" height="40" fill="#BF0A30"/><rect width="60" height="20" fill="#fff"/><rect width="20" height="40" fill="#002868"/>
       <polygon fill="#fff" points="10,13.5 11.8,18.6 17.1,18.6 12.8,21.8 14.4,26.9 10,23.8 5.6,26.9 7.2,21.8 2.9,18.6 8.2,18.6"/>
+    </symbol>
+    <symbol id="holly" viewBox="0 0 74 58">
+      <path d="M6,30 C14,14 26,10 36,22 C30,22 28,28 30,32 C24,28 18,30 16,36 C14,32 10,30 6,30 Z" fill="#2f7a4f" stroke="#1d5534" stroke-width="1.5"/>
+      <path d="M36,22 C40,8 54,4 68,12 C62,14 62,20 64,24 C58,22 54,26 54,32 C50,28 44,26 36,22 Z" fill="#3b8f5e" stroke="#1d5534" stroke-width="1.5"/>
+      <path d="M12,32 L34,24 M38,22 L62,14" stroke="#1d5534" stroke-width="1.2" fill="none"/>
+      <circle cx="34" cy="30" r="6" fill="#c8102e"/><circle cx="42" cy="32" r="6" fill="#b3192b"/><circle cx="38" cy="24" r="6" fill="#d61f37"/>
+      <circle cx="36" cy="22" r="1.6" fill="#fff" opacity=".7"/><circle cx="32" cy="28" r="1.6" fill="#fff" opacity=".7"/>
+    </symbol>
+    <symbol id="pic-uk" viewBox="0 0 120 120"><!-- Christmas pudding -->
+      <ellipse cx="60" cy="104" rx="46" ry="8" fill="#e5dcc4"/>
+      <path d="M16,72 C16,40 36,24 60,24 C84,24 104,40 104,72 C104,92 84,102 60,102 C36,102 16,92 16,72 Z" fill="#6b3a1f"/>
+      <g fill="#3a1c0c"><circle cx="38" cy="80" r="3"/><circle cx="56" cy="90" r="3"/><circle cx="78" cy="84" r="3"/><circle cx="88" cy="70" r="2.5"/><circle cx="30" cy="66" r="2.5"/><circle cx="66" cy="72" r="2.5"/></g>
+      <path d="M22,54 C30,34 46,26 60,26 C74,26 90,34 98,54 C92,50 88,60 82,56 C76,52 72,62 66,58 C60,54 56,64 50,58 C44,52 40,62 34,56 C30,52 26,58 22,54 Z" fill="#fbf6e9"/>
+      <path d="M48,30 C44,20 50,14 58,18 C56,10 66,8 68,16 C76,12 82,20 74,26 Z" fill="#2f7a4f" stroke="#1d5534" stroke-width="1.2"/>
+      <circle cx="56" cy="26" r="4.5" fill="#c8102e"/><circle cx="64" cy="27" r="4.5" fill="#b3192b"/>
+    </symbol>
+    <symbol id="pic-lu" viewBox="0 0 120 120"><!-- Gingerbread man -->
+      <path d="M60,12 C72,12 80,20 80,32 C80,38 77,43 73,46 L96,48 C104,49 104,62 96,62 L78,62 L84,96 C86,104 74,108 70,100 L60,82 L50,100 C46,108 34,104 36,96 L42,62 L24,62 C16,62 16,49 24,48 L47,46 C43,43 40,38 40,32 C40,20 48,12 60,12 Z" fill="#b8692c" stroke="#8a4a1a" stroke-width="2"/>
+      <circle cx="53" cy="29" r="3" fill="#2b1608"/><circle cx="67" cy="29" r="3" fill="#2b1608"/>
+      <path d="M52,37 C56,42 64,42 68,37" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M22,52 C24,58 22,58 24,52 M98,52 C96,58 98,58 96,52" stroke="#fff" stroke-width="2" fill="none"/>
+      <path d="M40,92 C44,96 46,92 48,96 M72,96 C74,92 76,96 80,92" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <circle cx="60" cy="56" r="3.4" fill="#c8102e"/><circle cx="60" cy="68" r="3.4" fill="#2f7a4f"/>
+      <path d="M50,47 L60,52 L70,47 L70,55 L60,52 L50,55 Z" fill="#c8102e"/>
+    </symbol>
+    <symbol id="pic-tx" viewBox="0 0 120 120"><!-- Cowboy hat with Santa trim -->
+      <ellipse cx="60" cy="98" rx="46" ry="6" fill="#e5dcc4"/>
+      <path d="M38,74 C36,46 42,30 50,30 C54,30 56,36 60,36 C64,36 66,30 70,30 C78,30 84,46 82,74 Z" fill="#c8102e"/>
+      <path d="M8,76 C8,66 24,74 60,74 C96,74 112,66 112,76 C112,90 88,96 60,96 C32,96 8,90 8,76 Z" fill="#b3192b"/>
+      <path d="M36,68 C48,72 72,72 84,68 L84,80 C72,84 48,84 36,80 Z" fill="#fff"/>
+      <circle cx="44" cy="74" r="2.2" fill="#e6ecef"/><circle cx="60" cy="77" r="2.2" fill="#e6ecef"/><circle cx="76" cy="74" r="2.2" fill="#e6ecef"/>
+      <polygon fill="#d4a72c" points="60,40 63,48 71,48 65,53 67,61 60,56 53,61 55,53 49,48 57,48"/>
+      <path d="M88,74 C94,62 104,62 104,70" stroke="#2f7a4f" stroke-width="3" fill="none"/><circle cx="104" cy="72" r="4" fill="#fff"/>
+    </symbol>
+    <symbol id="pic-tree" viewBox="0 0 120 120">
+      <rect x="54" y="96" width="12" height="14" fill="#6b3a1f"/>
+      <polygon points="60,10 92,52 76,52 102,84 74,84 74,98 46,98 46,84 18,84 44,52 28,52" fill="#2f7a4f"/>
+      <path d="M36,62 C52,70 70,58 86,64 M30,90 C50,82 72,96 92,86" stroke="#d4a72c" stroke-width="2.4" fill="none"/>
+      <g><circle cx="48" cy="46" r="4" fill="#c8102e"/><circle cx="72" cy="42" r="4" fill="#d4a72c"/><circle cx="60" cy="68" r="4" fill="#5bc0eb"/><circle cx="40" cy="78" r="4" fill="#d4a72c"/><circle cx="82" cy="76" r="4" fill="#c8102e"/><circle cx="60" cy="88" r="4" fill="#fff"/></g>
+      <polygon fill="#d4a72c" points="60,0 63.5,8 72,8 65.5,13 68,21 60,16 52,21 54.5,13 48,8 56.5,8"/>
+    </symbol>
+    <symbol id="pic-gift" viewBox="0 0 120 120">
+      <rect x="20" y="50" width="80" height="58" rx="4" fill="#c8102e"/>
+      <rect x="14" y="38" width="92" height="18" rx="4" fill="#d61f37"/>
+      <rect x="54" y="38" width="12" height="70" fill="#d4a72c"/>
+      <path d="M60,38 C44,18 26,26 36,36 C40,40 52,40 60,38 Z M60,38 C76,18 94,26 84,36 C80,40 68,40 60,38 Z" fill="#d4a72c" stroke="#a9821c" stroke-width="1.5"/>
+      <rect x="24" y="90" width="72" height="3" fill="#fff" opacity=".25"/>
     </symbol>
     <symbol id="star" viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></symbol>
   </defs>
@@ -198,6 +266,7 @@ const ROUNDS = [
 ];
 
 const app = document.getElementById("app");
+const pic = (id, cls="pic") => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 const flag = id => `<svg role="img" aria-hidden="true"><use href="#${id}"/></svg>`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtTime = s => s < 60 ? `${s.toFixed(0)}s` : `${Math.floor(s/60)}m ${String(Math.round(s%60)).padStart(2,"0")}s`;
@@ -245,6 +314,7 @@ function start(name){
 function leaderboard(){
   const { board, source } = currentBoard();
   app.innerHTML = `<section class="label title">
+    <svg class="holly" aria-hidden="true"><use href="#holly"/></svg>
     <h1 style="font-size:clamp(34px,8vw,48px)">Leaderboard</h1>
     <div class="flags">${flag("f-uk")}${flag("f-lu")}${flag("f-tx")}</div>
     ${board.length ? `<div class="board">${boardTable(board)}</div>
@@ -264,6 +334,7 @@ function leaderboard(){
 function home(){
   const board = currentBoard().board;
   app.innerHTML = `<section class="label title">
+    <svg class="holly" aria-hidden="true"><use href="#holly"/></svg>
     <h1>The Christmas food brand quiz</h1>
     <div class="sub">Britain, Luxembourg and Texas</div>
     <div class="flags">${flag("f-uk")}${flag("f-lu")}${flag("f-tx")}</div>
@@ -298,6 +369,8 @@ function home(){
 function roundIntro(){
   const R = ROUNDS[state.round];
   app.innerHTML = `<section class="label round">
+    <svg class="holly" aria-hidden="true"><use href="#holly"/></svg>
+    ${pic("pic-"+R.key)}
     <div class="flags">${flag(R.flag)}</div>
     <div class="num">Round ${state.round+1} of 3</div>
     <h2>${R.name}</h2>
@@ -315,6 +388,7 @@ function question(){
   <div class="topbar"><span>${R.name}: question ${state.q+1} of 10</span><span class="score">${state.scores[state.round]} pts</span></div>
   <div class="ribbon" id="rib"><span id="ribfill"></span></div>
   <section class="label q">
+    <svg class="holly" aria-hidden="true"><use href="#holly"/></svg>
     <div class="clock" id="clock" aria-label="Seconds left">${SECONDS}</div>
     <div class="brandof">${flag(R.flag)} ${R.name}</div>
     <h2>${esc(text)}</h2>
@@ -342,7 +416,7 @@ function answer(i){
   const used = Math.min(SECONDS, (performance.now()-state.startedAt)/1000);
   state.time += used;
   const ok = i === correct;
-  if(ok) state.scores[state.round]++;
+  if(ok){ state.scores[state.round]++; const btn = app.querySelectorAll(".opt")[i]; if(btn) burst(btn); }
   app.querySelectorAll(".opt").forEach((b,j)=>{
     b.disabled = true;
     if(j===correct) b.classList.add("right");
@@ -361,6 +435,21 @@ function answer(i){
   nx.onclick = () => { if(last) roundResult(); else { state.q++; question(); } };
 }
 
+function burst(el){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = el.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2;
+  for(let k=0;k<12;k++){
+    const a = k/12*Math.PI*2, d = 60 + Math.random()*50;
+    const s = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    s.setAttribute("class","burst"); s.setAttribute("aria-hidden","true");
+    s.innerHTML = '<use href="#star"/>';
+    s.style.left = (cx-11)+"px"; s.style.top = (cy-11)+"px";
+    s.style.setProperty("--dx", Math.cos(a)*d+"px"); s.style.setProperty("--dy", Math.sin(a)*d+"px");
+    if(k%3===1) s.style.fill = "#c8102e"; if(k%3===2) s.style.fill = "#fff";
+    document.body.appendChild(s); setTimeout(()=>s.remove(), 1000);
+  }
+}
+
 function stars(n, max){
   const k = Math.round(n/max*5);
   return `<div class="stars" aria-label="${k} of 5 stars">${[0,1,2,3,4].map(i=>`<svg fill="${i<k ? "var(--gold)" : "#d8cfb8"}"><use href="#star"/></svg>`).join("")}</div>`;
@@ -370,6 +459,8 @@ const cheer = (n,max) => { const p=n/max; return p===1?"Perfect! Santa is impres
 function roundResult(){
   const R = ROUNDS[state.round], s = state.scores[state.round], last = state.round === 2;
   app.innerHTML = `<section class="label result">
+    <svg class="holly" aria-hidden="true"><use href="#holly"/></svg>
+    ${pic("pic-gift")}
     <div class="flags">${flag(R.flag)}</div>
     <div class="num" style="color:#6b6357;font-weight:600">${R.name} round score</div>
     <div class="big">${s}</div><div class="of">out of 10</div>
@@ -392,6 +483,8 @@ function final(){
   saveLocal(board);
   const rank = board.findIndex(e => e.n === state.name) + 1;
   app.innerHTML = `<section class="label result">
+    <svg class="holly" aria-hidden="true"><use href="#holly"/></svg>
+    ${pic("pic-tree")}
     <h2 style="color:var(--pine);font-size:26px">Well played, ${esc(state.name)}</h2>
     <div class="big" style="margin-top:12px">${tot}</div><div class="of">out of 30, in ${fmtTime(state.time)}</div>
     ${stars(tot,30)}
@@ -420,6 +513,24 @@ function final(){
   document.getElementById("again").onclick = home;
   document.getElementById("share").focus();
 }
+
+/* Fairy lights */
+(function(){
+  const box = document.getElementById("lights");
+  const colors = ["#ff4d4d","#ffd84d","#4dd2ff","#7dff7a","#ff9df0"];
+  function draw(){
+    const w = innerWidth, n = Math.max(8, Math.round(w/48)), seg = w/n;
+    let path = "M0,6", bulbs = "";
+    for(let i=0;i<n;i++){
+      const x0 = i*seg, x1 = x0+seg, mid = x0+seg/2;
+      path += ` Q${mid},26 ${x1},6`;
+      const by = 6 + 20*0.5;
+      bulbs += `<g class="bulb"><rect x="${mid-3}" y="${by-2}" width="6" height="5" fill="#444"/><ellipse cx="${mid}" cy="${by+9}" rx="6" ry="9" fill="${colors[i%colors.length]}"/><ellipse cx="${mid-2}" cy="${by+6}" rx="1.6" ry="3" fill="#fff" opacity=".6"/></g>`;
+    }
+    box.innerHTML = `<svg viewBox="0 0 ${w} 46" preserveAspectRatio="none"><path d="${path}" stroke="#1b2a22" stroke-width="2" fill="none"/>${bulbs}</svg>`;
+  }
+  draw(); addEventListener("resize", draw);
+})();
 
 /* Snow */
 (function(){
