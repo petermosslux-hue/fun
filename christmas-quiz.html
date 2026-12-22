@@ -340,8 +340,8 @@ function home(){
     <div class="flags">${flag("f-uk")}${flag("f-lu")}${flag("f-tx")}</div>
     <p>Three rounds of 10 questions on famous food brands. You get 20 seconds for each one.</p>
     <form class="field" id="f">
-      <label for="nm" style="position:absolute;left:-9999px">Your name</label>
-      <input id="nm" maxlength="20" placeholder="Your name" autocomplete="given-name">
+      <label for="nm" style="position:absolute;left:-9999px">Team name</label>
+      <input id="nm" maxlength="20" placeholder="Enter Team Name" autocomplete="off">
       <button class="btn" type="submit">Start quiz</button>
     </form>
     <div class="error" id="err"></div>
@@ -361,7 +361,7 @@ function home(){
   document.getElementById("f").onsubmit = e => {
     e.preventDefault();
     const n = nm.value.trim();
-    if(!n){ document.getElementById("err").textContent = "Enter your name to start."; nm.focus(); return; }
+    if(!n){ document.getElementById("err").textContent = "Enter a team name to start."; nm.focus(); return; }
     start(n);
   };
 }
