@@ -441,6 +441,7 @@ const QUIZZES = {
 const app = document.getElementById("app");
 /* <html data-only="typing"> turns this file into the standalone typing page */
 const ONLY = document.documentElement.dataset.only || "";
+const WHO = ONLY ? "Name" : "Team";
 const BACK_LABEL = ONLY ? "Back to the start" : "Back to the quizzes";
 const pic = (id, cls="pic") => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 const flag = id => `<svg role="img" aria-hidden="true"><use href="#${id}"/></svg>`;
@@ -481,7 +482,7 @@ function boardTable(qid, board, me){
   if(isTyping(qid)){
     const rows = sortBoard(board, qid).map((e,i)=>`<tr class="${me && e.n.toLowerCase()===me.toLowerCase() ? "me":""}">
       <td>${i+1}</td><td>${esc(e.n)}</td><td><strong>${+e.w||0}</strong></td><td>${+e.a||0}%</td></tr>`).join("");
-    return `<div class="tablewrap"><table><thead><tr><th>#</th><th>Team</th><th>WPM</th><th>Accuracy</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    return `<div class="tablewrap"><table><thead><tr><th>#</th><th>${WHO}</th><th>WPM</th><th>Accuracy</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
   const rows = sortBoard(board, qid).map((e,i)=>`<tr class="${me && e.n.toLowerCase()===me.toLowerCase() ? "me":""}">
     <td>${i+1}</td><td>${esc(e.n)}</td><td>${+e.r[0]||0}</td><td>${+e.r[1]||0}</td><td>${+e.r[2]||0}</td><td><strong>${total(e)}</strong></td><td>${fmtTime(+e.t||0)}</td></tr>`).join("");
@@ -507,7 +508,7 @@ function leaderboard(qid){
     <div class="sub">${QZ.title}</div>
     ${board.length ? `<div class="board">${boardTable(qid, board)}</div>
       <div class="hint">${source==="link" ? "Scores from the link you opened." : "The last scores seen on this device. Open the newest link from the family chat to update them. Clearing only affects this device."}</div>`
-    : `<p>No scores yet. When a team finishes, they tap Share scores and send the link round. Open that link and the scores show here.</p>`}
+    : `<p>No scores yet. When ${ONLY ? "someone" : "a team"} finishes, they tap Share scores and send the link round. Open that link and the scores show here.</p>`}
     <div class="actions">
       <button class="btn" id="back">${BACK_LABEL}</button>
       ${board.length ? `<button class="btn ghost" id="clr">Clear these scores</button>` : ""}
@@ -575,16 +576,16 @@ function homeOnly(){
     ${pic(QZ.pic)}
     <h1>${QZ.title.replace(/^The /,"The ")}</h1>
     <div class="sub">60 seconds. Speed and accuracy count.</div>
-    <p>Enter your team name, then type the Christmas story as fast and accurately as you can.</p>
+    <p>Enter your name, then type the Christmas story as fast and accurately as you can.</p>
     <div class="field">
-      <label for="nm" style="position:absolute;left:-9999px">Team name</label>
-      <input id="nm" maxlength="20" placeholder="Enter Team Name" autocomplete="off">
+      <label for="nm" style="position:absolute;left:-9999px">Your name</label>
+      <input id="nm" maxlength="20" placeholder="Enter Your Name" autocomplete="given-name">
     </div>
     <div class="error" id="err"></div>
     <ol class="howto" style="margin:0 0 16px">
       <li>Everyone types on their own device, or takes turns on one.</li>
-      <li>When your team finishes, tap Share scores and send the link to the next team.</li>
-      <li>Each new link carries everyone's scores, so the last team sees the full leaderboard.</li>
+      <li>When you finish, tap Share scores and send the link to the next person.</li>
+      <li>Each new link carries everyone's scores, so the last person sees the full leaderboard.</li>
     </ol>
     <div class="actions">
       <button class="btn" id="play" type="button">Start typing</button>
@@ -596,7 +597,7 @@ function homeOnly(){
   if(state && state.name) nm.value = state.name;
   const play = () => {
     const v = nm.value.trim();
-    if(!v){ document.getElementById("err").textContent = "Enter a team name to start."; nm.focus(); return; }
+    if(!v){ document.getElementById("err").textContent = "Enter your name to start."; nm.focus(); return; }
     start(ONLY, v);
   };
   document.getElementById("play").onclick = play;
@@ -901,7 +902,7 @@ function typingFinish(){
       <button class="btn ghost" id="again">${BACK_LABEL}</button>
     </div>
     <div class="toast" id="toast"></div>
-    <div class="hint">${board.length>1 ? `You're ${rank===1?"top of the table":"number "+rank+" of "+board.length}. ` : ""}Send this link to the next team. Their score gets added to the table.</div>
+    <div class="hint">${board.length>1 ? `You're ${rank===1?"top of the table":"number "+rank+" of "+board.length}. ` : ""}Send this link to the next ${ONLY ? "person" : "team"}. Their score gets added to the table.</div>
   </section>`;
   document.getElementById("share").onclick = async () => {
     const el = document.getElementById("toast");
